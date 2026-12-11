@@ -21,10 +21,20 @@ jobs:
     # tight the 429 backoffs stretch a run past 15 minutes and the job died
     # as "cancelled" without recording its run metrics.
     timeout-minutes: 30
+    # GitHub disables scheduled workflows after 60 days without a push (it hit
+    # this on 12 Oct 2026). Re-enabling through the API counts as activity.
+    permissions:
+      contents: read
+      actions: write
     defaults:
       run:
         working-directory: pipeline
     steps:
+      - name: Keep the schedule alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pipeline.yml/enable"
+
       - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
