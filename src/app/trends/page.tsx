@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Trends",
   description:
     "Tech job market trends from enriched posting data: top stacks, regions, seniority, and remote-work split.",
+  alternates: { canonical: "/trends" },
 };
 
 type EnrichmentRow = {

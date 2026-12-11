@@ -136,7 +136,16 @@ export default function RootLayout({
               <a href="https://weworkremotely.com" className="hover:text-muted">We Work Remotely</a>, and{" "}
               <a href="https://news.ycombinator.com" className="hover:text-muted">Hacker News</a>.
             </p>
-            <p>
+            <p className="flex items-center gap-3">
+              <a
+                href="https://nagysolution.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-muted"
+              >
+                Built by Nagy Solution
+              </a>
+              <span>·</span>
               <a
                 href="https://github.com/n3ndor/jobradar"
                 className="underline decoration-border-strong underline-offset-2 transition-colors hover:text-muted"

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Pipeline",
   description:
     "Live observability for the JobRadar ingestion pipeline: run history, throughput, and per-source health.",
+  alternates: { canonical: "/pipeline" },
 };
 
 type Run = {

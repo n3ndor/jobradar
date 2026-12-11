@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getSupabase } from "@/lib/supabase";
 import type { Posting } from "@/lib/types";
 import { FeedExplorer } from "@/components/FeedExplorer";
@@ -7,6 +8,10 @@ import { FeedExplorer } from "@/components/FeedExplorer";
 // over the free 5 GB egress quota in October 2026. The pipeline only writes
 // every 6 hours, so an hour-old snapshot is at most one run behind.
 export const revalidate = 3600;
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 // Client-side filtering runs over the newest postings. PostgREST caps a single
 // response at 1000 rows; when the dataset consistently exceeds that, move

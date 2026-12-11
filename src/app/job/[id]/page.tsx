@@ -59,6 +59,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const job = await loadJob(id);
   return {
     title: job ? `${job.title} at ${job.company}` : "Job not found",
+    alternates: { canonical: `/job/${id}` },
+    // Job pages are copies of listings from other boards and expire within
+    // weeks. Keep them out of search results; links on them still count.
+    robots: { index: false, follow: true },
   };
 }
 
