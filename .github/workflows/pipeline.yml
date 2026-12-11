@@ -30,12 +30,15 @@ jobs:
       run:
         working-directory: pipeline
     steps:
+      - uses: actions/checkout@v5
+
+      # Runs after checkout: the job's default working directory (pipeline/)
+      # does not exist before it. A failure here must not stop the ingest.
       - name: Keep the schedule alive
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/pipeline.yml/enable"
-
-      - uses: actions/checkout@v5
 
       - uses: actions/setup-python@v6
         with:
